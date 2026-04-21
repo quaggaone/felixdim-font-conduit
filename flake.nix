@@ -10,11 +10,30 @@
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
+        build-fonts = pkgs.writeShellScriptBin "build-fonts" ''
+          set -e
+          ROOT=$(git rev-parse --show-toplevel)
+
+          cd "$ROOT/lib/iosevka"
+          npm ci
+          npm run build -- ttf-unhinted::fd-conduit-term ttf-unhinted::fd-conduit-term-nf
+
+          cd "$ROOT"
+          src="$ROOT/dist/fd-conduit-term-nf/TTF-Unhinted"
+          out="$ROOT/dist/fd-conduit-term-nf"
+          for font in "$src"/*.ttf; do
+            nerd-font-patcher --mono --complete --makegroups -1 \
+              --outputdir "$out" "$font"
+          done
+          rm -rf "$src"
+        '';
       in {
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
             nodejs_20
             ttfautohint
+            nerd-font-patcher
+            build-fonts
           ];
 
           # Runs automatically on `nix develop`
@@ -29,10 +48,20 @@
             mkdir -p "$ROOT/dist"
 
             # Symlink dist/ from inside the submodule to repo root
-            ln -sf "$ROOT/dist" \
-                   "$ROOT/lib/iosevka/dist"
+            ln -sf "$ROOT/dist" "$ROOT/lib/iosevka"
 
-            echo "✓ Symlinks set up. Run: cd lib/iosevka && npm install && npm run build -- ttf::YourPlan"
+            patch_fonts() {
+              local src="$ROOT/dist/fd-conduit-term-nf/TTF-Unhinted"
+              local out="$ROOT/dist/fd-conduit-term-nf"
+              mkdir -p "$out"
+              for font in "$src"/*.ttf; do
+                nerd-font-patcher --mono --complete --makegroups -1 \
+                  --outputdir "$out" "$font"
+              done
+              rm -rf "$src"
+            }
+
+            echo "✓ Symlinks set up. Run: build-fonts"
           '';
         };
 
@@ -44,7 +73,6 @@
           nativeBuildInputs = with pkgs; [
             nodejs_20
             ttfautohint
-            nodePackages.npm
           ];
 
           buildPhase = ''
