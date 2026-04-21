@@ -1,0 +1,3 @@
+[submodule "lib/iosevka"]
+	path = lib/iosevka
+	url = git@github.com:be5invis/Iosevka.git

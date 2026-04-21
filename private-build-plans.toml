@@ -1,0 +1,32 @@
+[buildPlans.fd-conduit-term]
+family = "fd-conduit-term"
+spacing = "term"
+serifs = "sans"
+noCvSs = true
+exportGlyphNames = false
+
+  [buildPlans.fd-conduit-term.variants]
+  inherits = "ss15"
+
+[buildPlans.fd-conduit-term.widths.Normal]
+shape = 500
+menu = 5
+css = "normal"
+
+[buildPlans.fd-conduit-term.widths.extd]
+shape = 600
+menu = 7
+css = "extended"
+
+[buildPlans.fd-conduit-term.slopes.Upright]
+angle = 0
+shape = "upright"
+menu = "upright"
+css = "normal"
+
+[buildPlans.fd-conduit-term.slopes.Italic]
+angle = 9.4
+shape = "italic"
+menu = "italic"
+css = "italic"
+
