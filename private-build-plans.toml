@@ -8,6 +8,10 @@ exportGlyphNames = false
   [buildPlans.fd-conduit-term.variants]
   inherits = "ss15"
 
+    [buildPlans.fd-conduit-term.variants.design]
+    zero = "slashed"
+    eszet = "sulzbacher-middle-serifed"
+
 [buildPlans.fd-conduit-term.widths.Normal]
 shape = 500
 menu = 5
@@ -48,4 +52,3 @@ inherits = "buildPlans.fd-conduit-term"
 
 [buildPlans.fd-conduit-term-nf.slopes]
 inherits = "buildPlans.fd-conduit-term"
-
